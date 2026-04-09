@@ -1,0 +1,40 @@
+apiVersion: apps/v1
+
+# Type of resource (we are creating a Deployment)
+kind: Deployment
+
+metadata:
+  # Name of the Deployment
+  name: my-deployment
+
+  spec:
+  # Number of pod replicas (for scaling & high availability)
+  replicas: 2
+
+  # Selector tells Kubernetes which pods belong to this deployment
+  selector:
+    matchLabels:
+      app: fastapi
+  
+  # Template defines how each pod should be created
+  template:
+    metadata:
+      # Labels assigned to pods (must match selector)
+      labels:
+        app: fastapi
+
+    spec:
+      # List of containers inside the pod
+      containers:
+      - name: fastapi-container   # Name of the container
+
+        # Docker image to run (built locally in Minikube)
+        image: fastapi-app:1.0
+
+        # Prevent Kubernetes from pulling image from Docker Hub
+        # It will use the locally built image instead
+        imagePullPolicy: Never
+
+        # Port exposed by the container (FastAPI runs on 8000)
+        ports:
+        - containerPort: 8000
