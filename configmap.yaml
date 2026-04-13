@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ml-inference-config
+data:
+  APP_ENV: "production"
+  MODEL_NAME: "iris-classifier"
+  LOG_LEVEL: "info"
+  API_VERSION: "v1"
